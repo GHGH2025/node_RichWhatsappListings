@@ -2,6 +2,7 @@
 import "dotenv/config";
 import makeWASocket, {
   fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
   DisconnectReason,
   downloadMediaMessage,
   extractMessageContent as baileysExtractMessageContent,
@@ -462,7 +463,7 @@ export async function startSock() {
   try {
     teardownSock();
     const { state, saveCreds } = await useMongoAuthState(authDir);
-    const { version } = await fetchLatestBaileysVersion();
+    const { version } = await fetchLatestWaWebVersion(); // 01.12.2026: WhatsApp rejected the Baileys-published version (405 since 00:11 UTC)
 
     sock = makeWASocket({
       auth: state,
